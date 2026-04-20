@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English 8 - Unit 10 Vocabulary Quiz</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; font-family: 'Nunito', sans-serif; }
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100%; }
+        .app-wrapper { width: 100%; min-height: 100%; padding: 20px; overflow-y: auto; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); margin-bottom: 20px; }
+        h1 { color: #4c1d95; font-size: 1.8rem; font-weight: 800; text-align: center; margin-bottom: 8px; }
+        h2 { color: #6d28d9; font-size: 1.2rem; font-weight: 600; text-align: center; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-weight: 600; color: #4c1d95; margin-bottom: 6px; }
+        input[type="text"] { width: 100%; padding: 12px 16px; border: 2px solid #e0e7ff; border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s; }
+        input[type="text"]:focus { outline: none; border-color: #7c3aed; }
+        .btn { display: inline-block; padding: 12px 32px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+        .btn-primary { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; }
+        .btn-danger { background: #ef4444; color: #fff; }
+        .btn-secondary { background: #6b7280; color: #fff; }
+        .btn-center { text-align: center; margin-top: 20px; }
+        .question-block { margin-bottom: 24px; padding: 16px; background: #f5f3ff; border-radius: 12px; border-left: 4px solid #7c3aed; }
+        .question-block p { font-weight: 700; color: #4c1d95; margin-bottom: 8px; }
+        .question-block .hint { font-size: 0.9rem; color: #6b7280; margin-bottom: 8px; font-style: italic; }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        .option { padding: 12px 16px; border: 2px solid #e0e7ff; border-radius: 8px; cursor: pointer; background: #fff; transition: all 0.2s; font-weight: 500; }
+        .option:hover { border-color: #7c3aed; background: #f5f3ff; }
+        .option input[type="radio"] { margin-right: 8px; cursor: pointer; }
+        .option label { display: flex; align-items: center; cursor: pointer; margin: 0; font-weight: 500; }
+        .result-item { padding: 12px; margin-bottom: 8px; border-radius: 8px; }
+        .result-correct { background: #dcfce7; border-left: 4px solid #22c55e; }
+        .result-wrong { background: #fee2e2; border-left: 4px solid #ef4444; }
+        .score-display { text-align: center; padding: 20px; background: linear-gradient(135deg, #7c3aed, #6d28d9); border-radius: 12px; color: #fff; margin-bottom: 20px; }
+        .score-display .big { font-size: 3rem; font-weight: 800; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        th { background: #7c3aed; color: #fff; font-weight: 700; }
+        tr:nth-child(even) { background: #f5f3ff; }
+        .hidden { display: none; }
+        @media (max-width: 600px) {
+            .card { padding: 20px; }
+            h1 { font-size: 1.4rem; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 6px 4px; }
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper">
+   <div class="container">
+    <!-- Login Screen -->
+    <div id="screen-login" class="card">
+     <h1 id="main-title">ENGLISH 8 - UNIT 10</h1>
+     <h2>GRAMMAR 2 - POSSESSIVE PRONOUNS</h2>
+     <div class="form-group">
+      <label for="student-name">Họ và tên:</label> <input type="text" id="student-name" placeholder="Nhập họ tên...">
+     </div>
+     <div class="form-group">
+      <label for="student-class">Lớp:</label> <input type="text" id="student-class" placeholder="Ví dụ: 8A1">
+     </div>
+     <div class="btn-center">
+      <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu làm bài</button>
+     </div>
+    </div><!-- Quiz Screen -->
+    <div id="screen-quiz" class="card hidden">
+     <h1 id="quiz-title">GRAMMAR QUIZ</h1>
+     <h2>Chọn đáp án đúng (50 câu)</h2>
+     <div id="questions-container"></div>
+     <div class="btn-center">
+      <button class="btn btn-primary" onclick="submitQuiz()">Nộp bài</button>
+     </div>
+    </div><!-- Result Screen -->
+    <div id="screen-result" class="card hidden">
+     <div class="score-display">
+      <div class="big" id="score-text">
+       0/10
+      </div>
+      <div id="score-point"></div>
+     </div>
+     <h2>Chi tiết kết quả</h2>
+     <div id="result-details"></div>
+     <div class="btn-center">
+      <button class="btn btn-primary" onclick="retakeQuiz()">Làm lại bài</button>
+     </div>
+    </div><!-- Leaderboard -->
+    <div class="card">
+     <h2>📊 Bảng tổng hợp kết quả</h2>
+     <div style="overflow-x:auto;">
+      <table>
+       <thead>
+        <tr>
+         <th>STT</th>
+         <th>Họ tên</th>
+         <th>Lớp</th>
+         <th>Đúng</th>
+         <th>Điểm</th>
+         <th>Thời gian</th>
+        </tr>
+       </thead>
+       <tbody id="leaderboard-body"></tbody>
+      </table>
+     </div>
+     <div class="btn-center">
+      <button class="btn btn-danger" onclick="clearLeaderboard()">Xóa bảng tổng hợp</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+const questions = [
+    { sentence: "This book is _____. It belongs to me.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "That pen is not _____. It's hers.", options: ["mine", "my", "me", "myself"], correct: 0 },
+    { sentence: "These are _____ shoes. I bought them yesterday.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "Is this notebook _____? Yes, it's mine.", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "The dog is _____. It's his pet.", options: ["his", "hisses", "him", "himself"], correct: 0 },
+    { sentence: "Those bicycles are _____. They belong to them.", options: ["their", "theirs", "them", "themselves"], correct: 1 },
+    { sentence: "This is my book, and that is _____.", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "She lost _____ phone at school.", options: ["her", "hers", "she", "herself"], correct: 0 },
+    { sentence: "The house is _____. My family lives there.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "Is this _____ or mine?", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "We lost _____ way in the forest.", options: ["our", "ours", "us", "ourselves"], correct: 0 },
+    { sentence: "The toys are _____. They belong to the children.", options: ["their", "theirs", "them", "themselves"], correct: 1 },
+    { sentence: "I found a wallet. Is it _____?", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "She did the work _____. Nobody helped her.", options: ["her", "hers", "herself", "she"], correct: 2 },
+    { sentence: "This car is _____. I paid for it.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "The books on the shelf are _____.", options: ["their", "theirs", "them", "themselves"], correct: 1 },
+    { sentence: "He did it _____. He didn't ask for help.", options: ["his", "himself", "him", "hisses"], correct: 1 },
+    { sentence: "These flowers are _____. My mother gave them to me.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "The bicycle is _____. It belongs to Tom.", options: ["his", "hisses", "him", "himself"], correct: 0 },
+    { sentence: "Are these pencils _____? No, they're not mine.", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "She solved the problem _____. She's very smart.", options: ["her", "hers", "herself", "she"], correct: 2 },
+    { sentence: "This is our house. It's _____.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "The responsibility is _____. We must finish it.", options: ["our", "ours", "us", "ourselves"], correct: 0 },
+    { sentence: "I'll do it _____. I don't need your help.", options: ["my", "myself", "me", "mine"], correct: 1 },
+    { sentence: "The camera belongs to Lisa. It's _____.", options: ["her", "hers", "she", "herself"], correct: 1 },
+    { sentence: "These are _____ photos. We took them on vacation.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "Is this _____ notebook or John's?", options: ["your", "yours", "you", "yourself"], correct: 0 },
+    { sentence: "They built the house _____. It took them two years.", options: ["their", "theirs", "themselves", "them"], correct: 2 },
+    { sentence: "The dog wagged _____ tail happily.", options: ["its", "it's", "it", "itself"], correct: 0 },
+    { sentence: "This ring is _____. I inherited it from my grandmother.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "We can solve this problem _____.", options: ["our", "ours", "ourselves", "us"], correct: 2 },
+    { sentence: "The car is _____. We bought it last year.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "He painted the picture _____. It's his masterpiece.", options: ["his", "himself", "him", "hisses"], correct: 1 },
+    { sentence: "These are not _____ bags. They belong to someone else.", options: ["our", "ours", "us", "ourselves"], correct: 0 },
+    { sentence: "The success is _____. We worked hard for it.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "I did the homework _____. My teacher didn't help me.", options: ["my", "myself", "me", "mine"], correct: 1 },
+    { sentence: "Is this pen _____? Yes, it is.", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "They decorated the room _____. It looks beautiful.", options: ["their", "theirs", "themselves", "them"], correct: 2 },
+    { sentence: "The book is _____. It belongs to Mary.", options: ["her", "hers", "she", "herself"], correct: 1 },
+    { sentence: "We will finish the project _____.", options: ["our", "ours", "ourselves", "us"], correct: 2 },
+    { sentence: "The dress is _____. I sewed it.", options: ["my", "mine", "me", "myself"], correct: 1 },
+    { sentence: "He gave _____ opinion about the movie.", options: ["his", "him", "himself", "hisses"], correct: 0 },
+    { sentence: "These toys are _____. We play with them every day.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "The responsibility is _____. You must handle it.", options: ["your", "yours", "you", "yourself"], correct: 1 },
+    { sentence: "She bought a new phone. The phone is _____.", options: ["her", "hers", "she", "herself"], correct: 1 },
+    { sentence: "I did this work _____. Nobody helped me.", options: ["my", "myself", "me", "mine"], correct: 1 },
+    { sentence: "Are these _____? No, they're theirs.", options: ["our", "ours", "us", "ourselves"], correct: 1 },
+    { sentence: "The painting is _____. He created it.", options: ["his", "him", "himself", "hisses"], correct: 0 },
+    { sentence: "We solved the mystery _____.", options: ["our", "ours", "ourselves", "us"], correct: 2 },
+    { sentence: "The decision is _____. You have to choose.", options: ["your", "yours", "you", "yourself"], correct: 1 }
+];
+
+let currentQuestions = [];
+let studentName = '', studentClass = '';
+
+function generateQuestions() {
+    currentQuestions = questions.map(q => {
+        // Xáo trộn đáp án
+        let optionsWithIndex = q.options.map((opt, idx) => ({text: opt, originalIdx: idx}));
+        optionsWithIndex.sort(() => Math.random() - 0.5);
+        const newCorrectIndex = optionsWithIndex.findIndex(o => o.originalIdx === q.correct);
+        
+        return {
+            sentence: q.sentence,
+            options: optionsWithIndex.map(o => o.text),
+            correctIndex: newCorrectIndex,
+            selected: -1
+        };
+    });
+}
+
+function startQuiz() {
+    studentName = document.getElementById('student-name').value.trim();
+    studentClass = document.getElementById('student-class').value.trim();
+    if (!studentName || !studentClass) {
+        document.getElementById('student-name').style.borderColor = studentName ? '#e0e7ff' : '#ef4444';
+        document.getElementById('student-class').style.borderColor = studentClass ? '#e0e7ff' : '#ef4444';
+        return;
+    }
+    generateQuestions();
+    document.getElementById('screen-login').classList.add('hidden');
+    document.getElementById('screen-quiz').classList.remove('hidden');
+    renderQuestions();
+}
+
+function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = currentQuestions.map((q, i) => `
+        <div class="question-block">
+            <p>Câu ${i + 1}:</p>
+            <div class="hint">${q.sentence}</div>
+            <div class="options">
+                ${q.options.map((option, idx) => `
+                    <div class="option">
+                        <label>
+                            <input type="radio" name="q${i}" value="${idx}" onchange="currentQuestions[${i}].selected=${idx}">
+                            ${option}
+                        </label>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function submitQuiz() {
+    let correct = 0;
+    const details = [];
+    currentQuestions.forEach((q, i) => {
+        const isCorrect = q.selected === q.correctIndex;
+        if (isCorrect) correct++;
+        details.push({ 
+            num: i + 1, 
+            sentence: q.sentence,
+            userAns: q.selected >= 0 ? q.options[q.selected] : '(bỏ trống)', 
+            correctAns: q.options[q.correctIndex], 
+            isCorrect 
+        });
+    });
+    const score = Math.round(correct * 10 / currentQuestions.length * 10) / 10;
+
+    // Save to localStorage
+    const records = JSON.parse(localStorage.getItem('quiz_results') || '[]');
+    records.push({ name: studentName, class: studentClass, correct, score, time: new Date().toLocaleString('vi-VN') });
+    localStorage.setItem('quiz_results', JSON.stringify(records));
+
+    // Show results
+    document.getElementById('screen-quiz').classList.add('hidden');
+    document.getElementById('screen-result').classList.remove('hidden');
+    document.getElementById('score-text').textContent = `${correct}/${currentQuestions.length}`;
+    document.getElementById('score-point').textContent = `Điểm: ${score}/10`;
+
+    document.getElementById('result-details').innerHTML = details.map(d => `
+        <div class="result-item ${d.isCorrect ? 'result-correct' : 'result-wrong'}">
+            <strong>Câu ${d.num}: ${d.isCorrect ? '✅ Đúng' : '❌ Sai'}</strong><br>
+            <span>${d.sentence}</span><br>
+            <span>Bạn chọn: <strong>${d.userAns}</strong></span><br>
+            ${!d.isCorrect ? `<span>Đáp án đúng: <strong>${d.correctAns}</strong></span>` : ''}
+        </div>
+    `).join('');
+
+    renderLeaderboard();
+}
+
+function retakeQuiz() {
+    document.getElementById('screen-result').classList.add('hidden');
+    document.getElementById('screen-login').classList.remove('hidden');
+    document.getElementById('student-name').value = '';
+    document.getElementById('student-class').value = '';
+}
+
+function renderLeaderboard() {
+    const records = JSON.parse(localStorage.getItem('quiz_results') || '[]');
+    document.getElementById('leaderboard-body').innerHTML = records.map((r, i) => `
+        <tr><td>${i + 1}</td><td>${r.name}</td><td>${r.class}</td><td>${r.correct}/50</td><td>${r.score}</td><td>${r.time}</td></tr>
+    `).join('') || '<tr><td colspan="6" style="text-align:center;color:#9ca3af;">Chưa có kết quả</td></tr>';
+}
+
+function clearLeaderboard() {
+    localStorage.removeItem('quiz_results');
+    renderLeaderboard();
+}
+
+// Element SDK
+const defaultConfig = { quiz_title: "ENGLISH 8 - UNIT 10", primary_color: "#7c3aed", background_color: "#667eea", text_color: "#4c1d95", surface_color: "#ffffff", accent_color: "#6d28d9" };
+
+window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+        document.getElementById('main-title').textContent = config.quiz_title || defaultConfig.quiz_title;
+        document.getElementById('quiz-title').textContent = config.quiz_title ? config.quiz_title.replace('UNIT 10', 'UNIT 10 GRAMMAR') : "GRAMMAR QUIZ";
+        document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.accent_color || defaultConfig.accent_color} 100%)`;
+        document.querySelectorAll('h1').forEach(el => el.style.color = config.text_color || defaultConfig.text_color);
+        document.querySelectorAll('.btn-primary').forEach(el => el.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color}, ${config.accent_color || defaultConfig.accent_color})`);
+        document.querySelectorAll('.card').forEach(el => el.style.background = config.surface_color || defaultConfig.surface_color);
+    },
+    mapToCapabilities: (config) => ({
+        recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.primary_color || defaultConfig.primary_color, set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+            { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (config) => new Map([["quiz_title", config.quiz_title || defaultConfig.quiz_title]])
+});
+
+renderLeaderboard();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef08cd770a70991',t:'MTc3NjY1MDM3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
